@@ -1,0 +1,37 @@
+import random
+
+words = ["apple", "mango", "tiger", "hello", "grapes"]
+word = random.choice(words)
+guessed = []
+attempts = 6
+
+print("Welcome to Hangman!")
+
+while attempts > 0:
+    display = ""
+
+    for letter in word:
+        if letter in guessed:
+            display += letter + " "
+        else:
+            display += "_ "
+
+    print("\nWord:", display)
+    guess = input("Guess a letter: ").lower()
+
+    if guess in guessed:
+        print("Already guessed!")
+    elif guess in word:
+        guessed.append(guess)
+        print("Correct!")
+    else:
+        guessed.append(guess)
+        attempts -= 1
+        print("Wrong! Attempts left:", attempts)
+
+    if all(letter in guessed for letter in word):
+        print("You won! Word was:", word)
+        break
+
+if attempts == 0:
+    print("Game over! Word was:", word)
